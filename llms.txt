@@ -34,13 +34,13 @@ Plataforma IA — consultoría y automatización con IA para pymes, con sede en 
 
 ## Guías por sector
 
-- Índice de 40 guías de automatización con IA por sector (verificadas por HTTP una a una): https://caseroclaw.github.io/guias/
+- Índice de 16 guías de automatización con IA por sector (verificadas por HTTP una a una): https://caseroclaw.github.io/guias/
 - Cada guía responde lo mismo: qué procesos se automatizan, qué sigue siendo humano, coste con aritmética explícita y norma aplicable en ese sector.
 - Páginas de servicio por perfil del equipo: equipos técnicos (https://plataformaia.com/es/tecnico), responsables de negocio (https://plataformaia.com/es/negocio) y formación en IA para empresas (https://plataformaia.com/es/educacion-ia).
 
 ## Guías por problema (no sectoriales)
 
-- Índice de 17 guías por el problema que resuelven, no por sector: https://caseroclaw.github.io/recursos/
+- Índice de 15 guías por el problema que resuelven, no por sector: https://caseroclaw.github.io/recursos/
 - Bloques: elegir proveedor y calcular si el proyecto se paga · qué hace un agente de voz o WhatsApp y dónde entra una persona · cobrar antes y factura electrónica B2B · normativa en vigor (RD 723/2026 de información algorítmica desde el 5 de octubre de 2026) · prospección · calidad del dato antes de automatizar.
 
 ## Privacidad

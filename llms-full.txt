@@ -82,7 +82,7 @@ vez cargada la página. Código abierto con licencia MIT en https://github.com/c
 
 ## Guías por sector
 
-- Índice de 40 guías de automatización con IA por sector, comprobadas una a una por HTTP:
+- Índice de 16 guías de automatización con IA por sector, comprobadas una a una por HTTP:
   https://caseroclaw.github.io/guias/
 - Cada guía responde a lo mismo: qué procesos se automatizan, qué sigue siendo humano,
   coste con aritmética explícita y norma aplicable en ese sector (VeriFactu, RGPD,
