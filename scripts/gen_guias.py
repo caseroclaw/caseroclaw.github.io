@@ -29,7 +29,7 @@ PILLARS = [
     ("/es/n8n", "Consultoría n8n", "cuándo la automatización se resuelve con flujos y cuándo hace falta un modelo en el bucle."),
     ("/es/consultoria-ia-madrid", "Consultoría de IA en Madrid", "cómo se trabaja un piloto de 4 semanas con métricas acordadas antes de empezar."),
     ("/es/casos-de-uso", "Casos de uso de IA", "atención, operaciones, conocimiento, contenido, datos y gobernanza."),
-    ("/es/sectores", "IA por sector", "las 24 fichas sectoriales con procesos, límites legales y preguntas frecuentes."),
+    ("/es/sectores", "IA por sector", "las fichas sectoriales vigentes, con procesos, límites legales y preguntas frecuentes."),
 ]
 
 # Fichas sectoriales publicadas que todavía no tienen guía del blog: sin este bloque
@@ -86,15 +86,6 @@ def title_of(slug: str) -> str:
     return m.group(1) if m else slug
 
 
-def alive(url: str) -> bool:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PlataformaIA-index/1.0)"})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return r.status == 200
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
-        return False
-
-
 def fetch_state(url: str) -> str:
     """Devuelve 'ok', 'dead' o 'noindex'.
 
@@ -146,7 +137,7 @@ def main() -> None:
         page_url = "https://plataformaia.com/es/sectores/" + page
         cell = (
             f'<a href="{html.escape(page_url)}">ficha del sector</a>'
-            if alive(page_url)
+            if fetch_state(page_url) == "ok"
             else "ficha del sector (aún sin publicar)"
         )
         rows.append(
@@ -155,9 +146,10 @@ def main() -> None:
             f"<td>{cell}</td></tr>"
         )
 
+    live_pillars = [item for item in PILLARS if fetch_state("https://plataformaia.com" + item[0]) == "ok"]
     pillar_items = "\n".join(
         f'      <li><a href="https://plataformaia.com{p}">{html.escape(t)}</a> — {html.escape(d)}</li>'
-        for p, t, d in PILLARS
+        for p, t, d in live_pillars
     )
 
     used_pages = live_pages
@@ -166,7 +158,7 @@ def main() -> None:
         if slug in used_pages:
             continue
         url = "https://plataformaia.com/es/sectores/" + slug
-        if alive(url):
+        if fetch_state(url) == "ok":
             extras.append((url, label, desc))
     extra_items = "\n".join(
         f'      <li><a href="{html.escape(u)}">{html.escape(t)}</a> — {html.escape(d)}</li>'
@@ -184,7 +176,7 @@ def main() -> None:
     city_items = []
     for slug, label, desc in CITIES:
         url = "https://plataformaia.com/es/" + slug
-        if alive(url):
+        if fetch_state(url) == "ok":
             city_items.append((url, label, desc))
     city_block = (
         "  <h2>Consultoría por ciudad</h2>\n"
